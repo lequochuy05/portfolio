@@ -60,7 +60,7 @@ const Projects = () => {
           </div>
 
           <div className="p-4 backdrop-filter backdrop-blur-3xl w-fit rounded-2xl border border-white/20 relative z-10 shadow-lg" style={currentProject.logoStyle}>
-            <img className="w-12 h-12 shadow-sm object-contain" src={currentProject.logo} alt="logo" />
+            <img className="w-12 h-12 shadow-sm object-contain logo-sharp" src={currentProject.logo} alt="logo" />
           </div>
 
           <div className="flex flex-col gap-4 text-white-600 my-4 relative z-10">

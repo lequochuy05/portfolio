@@ -120,7 +120,7 @@ export const workExperiences = [
     name: 'Open to Work',
     pos: 'Backend Engineering Intern',
     duration: 'Available from April 2026',
-    title: "Actively seeking a backend internship to contribute to real-world systems, solve complex performance challenges, and learn from senior engineers. Expanding expertise in Microservices, Docker, and DevOps practices.",
+    title: "Actively seeking a Backend Internship to contribute to real-world systems, solve complex performance challenges, and learn from senior engineers. Expanding expertise in Microservices, Docker, and DevOps practices.",
     icon: '/assets/notion.svg',
     animation: 'salute',
   },

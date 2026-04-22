@@ -25,7 +25,6 @@ const Navbar = () => {
             <div className="w-full max-w-5xl bg-black-200/80 backdrop-blur-md rounded-full border border-white/10 shadow-[0_0_20px_rgba(56,189,248,0.15)] pointer-events-auto relative">
                 <div className="flex justify-between items-center py-3 px-6 mx-auto">
                     <a href="/" className="text-neutral-300 font-extrabold text-xl hover:text-white transition-colors flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
                         WucHuy
                     </a>
 
