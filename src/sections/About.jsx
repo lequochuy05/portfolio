@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import Globe from 'react-globe.gl';
+import { Suspense, useState, lazy } from 'react';
 
 import Button from '../components/Button.jsx';
+
+const Globe = lazy(() => import('react-globe.gl'));
 
 const techList = [
   { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
@@ -20,7 +21,7 @@ const About = () => {
   const [hasCopied, setHasCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(' adrian@jsmastery.pro');
+    navigator.clipboard.writeText('wuchuy05.dev@gmail.com');
     setHasCopied(true);
 
     setTimeout(() => {
@@ -90,17 +91,19 @@ const About = () => {
             </div>
           </div>
           <div className="w-full md:w-1/2 flex justify-center h-[300px] md:h-[400px] relative z-10 scale-[1.2] md:scale-125 transform translate-y-10 md:translate-y-16">
-            <Globe
-              height={400}
-              width={400}
-              backgroundColor="rgba(0, 0, 0, 0)"
-              backgroundImageOpacity={0.5}
-              showAtmosphere
-              showGraticules
-              globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-              bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-              labelsData={[{ lat: 16.0544, lng: 108.2022, text: 'Da Nang, Vietnam', color: 'white', size: 100 }]}
-            />
+            <Suspense fallback={<div className="text-white">Loading globe...</div>}>
+              <Globe
+                height={400}
+                width={400}
+                backgroundColor="rgba(0, 0, 0, 0)"
+                backgroundImageOpacity={0.5}
+                showAtmosphere
+                showGraticules
+                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
+                labelsData={[{ lat: 16.0544, lng: 108.2022, text: 'Da Nang, Vietnam', color: 'white', size: 100 }]}
+              />
+            </Suspense>
           </div>
         </div>
       </div>
