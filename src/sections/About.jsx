@@ -3,6 +3,19 @@ import Globe from 'react-globe.gl';
 
 import Button from '../components/Button.jsx';
 
+const techList = [
+  { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+  { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+  { name: 'Tailwind', icon: 'assets/tailwindcss.png' },
+  { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
+  { name: 'Spring Boot', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg' },
+  { name: 'ReactJS', icon: 'assets/react.svg' },
+  { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
+  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
+  { name: 'JWT', icon: 'https://cdn.worldvectorlogo.com/logos/jwt-3.svg' },
+  { name: 'WebSocket', icon: 'https://cdn.worldvectorlogo.com/logos/websocket.svg' },
+];
+
 const About = () => {
   const [hasCopied, setHasCopied] = useState(false);
 
@@ -27,13 +40,13 @@ const About = () => {
             </div>
           </div>
           <div className="w-full md:w-7/12 flex flex-col gap-6 text-center md:text-left">
-            <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Who I Am</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Who I Am?</h2>
             <div className="h-1 w-20 bg-sky-400 rounded-full mx-auto md:mx-0"></div>
             <p className="text-white-600 text-lg md:text-xl leading-relaxed">
               I am a third-year Information Technology student at <strong className="text-white">Vietnam - Korea University (VKU)</strong>. I love solving problems and building things through code.
             </p>
             <p className="text-white-600 text-lg md:text-xl leading-relaxed">
-              Programming isn&apos;t just my profession—it&apos;s my passion. I enjoy exploring new technologies and enhancing my skills.
+              Programming isn&apos;t just my profession — it&apos;s my passion. I enjoy exploring new technologies and enhancing my skills.
             </p>
           </div>
         </div>
@@ -42,7 +55,6 @@ const About = () => {
         <div className="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-20">
           <div className="w-full md:w-5/12 flex justify-center relative">
             <div className="absolute inset-0 bg-sky-400/20 blur-[100px] rounded-full"></div>
-            <img src="assets/grid2.png" alt="grid-2" className="w-full max-w-sm object-contain drop-shadow-2xl relative z-10" />
           </div>
           <div className="w-full md:w-7/12 flex flex-col gap-6 text-center md:text-left">
             <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Tech Stack</h2>
@@ -51,10 +63,11 @@ const About = () => {
               I specialize in building robust backend systems and beautiful frontend interfaces, using a modern stack.
             </p>
             <div className="flex flex-wrap gap-3 mt-2 justify-center md:justify-start">
-              {['Java', 'Spring Boot', 'Nodejs', 'React', 'MySQL', 'PostgreSQL', 'JWT', 'WebSocket'].map((tech) => (
-                <span key={tech} className="px-5 py-2.5 bg-black-200 border border-white/10 shadow-lg rounded-full text-white-800 text-sm font-medium tracking-wide">
-                  {tech}
-                </span>
+              {techList.map(({ name, icon }) => (
+                <div key={name} className="flex items-center gap-2 px-5 py-2.5 bg-black-200 border border-white/10 shadow-lg rounded-full text-white-800 text-sm font-medium tracking-wide">
+                  <img src={icon} alt={name} className="w-5 h-5 object-contain" />
+                  <span>{name}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -65,14 +78,14 @@ const About = () => {
           <div className="w-full md:w-1/2 z-10 flex flex-col gap-6 sm:items-start items-center text-center sm:text-left">
             <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Location</h2>
             <p className="text-white-600 text-lg md:text-xl">
-              Based in Da Nang, Vietnam, I am very flexible.
+              Based in Da Nang, Vietnam
             </p>
 
             <div className="space-y-3 mt-4 w-full flex flex-col sm:items-start items-center">
               <p className="text-white-500 font-medium tracking-widest uppercase text-sm">Say Hello</p>
               <div className="copy-container bg-black-300 w-fit px-6 py-4 rounded-xl border border-white/10 transition-all hover:bg-black-400 shadow-lg" onClick={handleCopy}>
                 <img src={hasCopied ? 'assets/tick.svg' : 'assets/copy.svg'} alt="copy" className="w-5 h-5" />
-                <p className="lg:text-xl md:text-lg font-medium text-white">lehuy2425@gmail.com</p>
+                <p className="lg:text-xl md:text-lg font-medium text-white">wuchuy05.dev@gmail.com</p>
               </div>
             </div>
           </div>

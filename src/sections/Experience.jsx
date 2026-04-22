@@ -12,7 +12,7 @@ const WorkExperience = () => {
   return (
     <section className="c-space my-20" id="experience">
       <div className="w-full text-white-600">
-        <p className="head-text text-center lg:text-left">My Work Experience</p>
+        <p className="head-text text-center lg:text-left">Education</p>
 
         <div className="grid lg:grid-cols-3 grid-cols-1 gap-8 mt-12 max-w-7xl mx-auto">
           {/* Work Content on the Left */}
@@ -25,7 +25,7 @@ const WorkExperience = () => {
                   onPointerOver={() => setAnimationName(item.animation.toLowerCase())}
                   onPointerOut={() => setAnimationName('idle')}
                   className="group flex gap-6 px-6 py-8 rounded-2xl hover:bg-black-300/50 transition-all cursor-pointer border border-transparent hover:border-white/5 relative overflow-hidden">
-                  
+
                   {/* Highlight bar on the left */}
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-sky-400 opacity-0 group-hover:opacity-100 transition-opacity rounded-r-lg"></div>
 
