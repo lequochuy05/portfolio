@@ -61,6 +61,23 @@ export const socialLinks = [
   { name: 'Facebook', href: profile.facebook, icon: '/assets/facebook.svg' },
 ];
 
+export const cvOptions = [
+  {
+    id: 'backend-fullstack',
+    label: 'Backend / Full-Stack CV',
+    subtitle: 'Java · Spring Boot · Redis · PostgreSQL',
+    href: '/cv/LeQuocHuy_CV_FS.pdf',
+    fileName: 'LeQuocHuy_CV_Backend_FullStack.pdf',
+  },
+  {
+    id: 'web',
+    label: 'Web Developer CV',
+    subtitle: 'React · Spring Boot · REST · CI/CD',
+    href: '/cv/LeQuocHuy_CV_Web.pdf',
+    fileName: 'LeQuocHuy_CV_Web.pdf',
+  },
+];
+
 export const myProjects = [
   {
     title: 'QR Ordering System',

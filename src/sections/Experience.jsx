@@ -1,19 +1,19 @@
-import { Suspense, useState, lazy } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Suspense, lazy, useState } from 'react';
 
-import CanvasLoader from '../components/Loading.jsx';
 import { workExperiences } from '../constants/index.js';
+import useInView from '../hooks/useInView.js';
+import ThreeErrorBoundary from '../components/ThreeErrorBoundary.jsx';
 
-const Developer = lazy(() => import('../components/Developer.jsx'));
+const ExperienceScene = lazy(() => import('../components/ExperienceScene.jsx'));
 
 const WorkExperience = () => {
   const [animationName, setAnimationName] = useState('idle');
+  const [sceneRef, isSceneInView] = useInView({ rootMargin: '200px 0px' });
 
   const setItemAnimation = (animation) => setAnimationName(animation.toLowerCase());
 
   return (
-    <section className="c-space my-20" id="experience">
+    <section className="c-space my-20 scroll-mt-28" id="experience">
       <div className="w-full text-white-600">
         <div className="flex flex-col gap-3 text-center lg:text-left">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">Journey</p>
@@ -59,18 +59,28 @@ const WorkExperience = () => {
             </div>
           </div>
 
-          <div className="glass-card relative order-1 col-span-1 h-96 overflow-hidden rounded-3xl lg:order-2 lg:min-h-[520px]">
+          <div ref={sceneRef} className="glass-card relative order-1 col-span-1 h-96 overflow-hidden rounded-3xl lg:order-2 lg:min-h-[520px]">
             <div className="pointer-events-none absolute inset-0 rounded-full bg-indigo-400/5 blur-[100px]" />
-            <Canvas className="relative z-10" dpr={[1, 1.5]} camera={{ position: [0, 0, 6], fov: 45 }}>
-              <ambientLight intensity={7} />
-              <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
-              <directionalLight position={[10, 10, 10]} intensity={1} />
-              <OrbitControls enableZoom={false} enablePan={false} maxPolarAngle={Math.PI / 2} />
-
-              <Suspense fallback={<CanvasLoader />}>
-                <Developer position-y={-3} scale={3} animationName={animationName} />
-              </Suspense>
-            </Canvas>
+            {isSceneInView ? (
+              <div className="relative z-10 h-full w-full">
+                <ThreeErrorBoundary title="3D avatar unavailable" requireReload>
+                  <Suspense
+                    fallback={
+                      <div className="grid h-full w-full place-items-center text-sm text-white-600">
+                        Loading 3D avatar...
+                      </div>
+                    }
+                  >
+                    <ExperienceScene animationName={animationName} />
+                  </Suspense>
+                </ThreeErrorBoundary>
+              </div>
+            ) : (
+              <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
+                <span className="canvas-loader" aria-hidden="true" />
+                <p className="text-sm text-white-600">Interactive 3D avatar loads when you scroll here.</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

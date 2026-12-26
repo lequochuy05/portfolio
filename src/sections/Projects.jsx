@@ -1,18 +1,18 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Suspense, useState, lazy } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Center, OrbitControls } from '@react-three/drei';
+import { Suspense, lazy, useState } from 'react';
 
 import { myProjects } from '../constants/index.js';
-import CanvasLoader from '../components/Loading.jsx';
+import useInView from '../hooks/useInView.js';
+import ThreeErrorBoundary from '../components/ThreeErrorBoundary.jsx';
 
-const DemoComputer = lazy(() => import('../components/DemoComputer.jsx'));
+const ProjectsScene = lazy(() => import('../components/ProjectsScene.jsx'));
 
 const projectCount = myProjects.length;
 
 const Projects = () => {
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
+  const [sceneRef, isSceneInView] = useInView({ rootMargin: '200px 0px' });
 
   const handleNavigation = (direction) => {
     setSelectedProjectIndex((prevIndex) => {
@@ -33,7 +33,7 @@ const Projects = () => {
   const currentProject = myProjects[selectedProjectIndex];
 
   return (
-    <section className="c-space my-20" id="work">
+    <section className="c-space my-20 scroll-mt-28" id="work">
       <div className="flex flex-col gap-3 text-center lg:text-left">
         <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">Selected work</p>
         <h2 className="head-text">Projects</h2>
@@ -43,21 +43,29 @@ const Projects = () => {
       </div>
 
       <div className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="glass-card relative order-2 h-96 overflow-hidden rounded-3xl md:h-[600px] lg:order-1">
+        <div ref={sceneRef} className="glass-card relative order-2 h-96 overflow-hidden rounded-3xl md:h-[600px] lg:order-1">
           <div className="absolute inset-0 rounded-full bg-sky-400/5 blur-[120px]" />
           {currentProject.texture ? (
-            <Canvas className="relative z-10" dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 42 }}>
-              <ambientLight intensity={Math.PI} />
-              <directionalLight position={[10, 10, 5]} />
-              <Center>
-                <Suspense fallback={<CanvasLoader />}>
-                  <group scale={2.2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-                    <DemoComputer texture={currentProject.texture} textureType={currentProject.textureType} />
-                  </group>
-                </Suspense>
-              </Center>
-              <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} enablePan={false} />
-            </Canvas>
+            isSceneInView ? (
+              <div className="relative z-10 h-full w-full">
+                <ThreeErrorBoundary title="Project 3D preview unavailable" requireReload>
+                  <Suspense
+                    fallback={
+                      <div className="grid h-full w-full place-items-center text-sm text-white-600">
+                        Loading 3D preview...
+                      </div>
+                    }
+                  >
+                    <ProjectsScene texture={currentProject.texture} textureType={currentProject.textureType} />
+                  </Suspense>
+                </ThreeErrorBoundary>
+              </div>
+            ) : (
+              <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center">
+                <span className="canvas-loader" aria-hidden="true" />
+                <p className="text-sm text-white-600">Interactive 3D preview loads when you scroll here.</p>
+              </div>
+            )
           ) : (
             <div
               className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-6 p-8 text-center"

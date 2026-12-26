@@ -1,4 +1,5 @@
 import Button from '../components/Button.jsx';
+import CvDownloadMenu from '../components/CvDownloadMenu.jsx';
 import { heroStats, profile, techStack } from '../constants/index.js';
 
 const terminalLines = [
@@ -12,7 +13,7 @@ const Hero = () => {
   const featuredStack = techStack.slice(0, 6);
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center gap-12 overflow-hidden c-space pb-20 pt-28 sm:pt-36 xl:flex-row xl:gap-16" id="home">
+    <section className="relative flex min-h-screen w-full scroll-mt-28 flex-col items-center justify-center gap-12 overflow-hidden c-space pb-20 pt-28 sm:pt-36 xl:flex-row xl:gap-16" id="home">
       <div className="absolute inset-x-5 top-28 -z-10 h-72 rounded-full bg-sky-400/10 blur-[120px]" />
 
       <div className="z-10 flex w-full flex-col gap-7 xl:w-[52%] xl:pr-4">
@@ -36,19 +37,23 @@ const Hero = () => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button href="#contact" name="Let's build together" isBeam containerClass="sm:min-w-60" />
+        <div className="flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
+          <Button href="#contact" name="Let's build together" isBeam containerClass="sm:min-w-52" />
           <a href="#work" className="btn-dark">
             View projects
             <span aria-hidden="true">↗</span>
           </a>
+          <CvDownloadMenu />
         </div>
 
-        <div className="grid max-w-2xl grid-cols-3 gap-3 pt-4">
+        <div className="grid max-w-2xl grid-cols-1 gap-3 pt-4 sm:grid-cols-3">
           {heroStats.map((item) => (
-            <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
+            <div
+              key={item.label}
+              className="flex items-baseline justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md sm:block"
+            >
               <p className="text-2xl font-black text-white sm:text-3xl">{item.value}</p>
-              <p className="mt-1 text-xs leading-5 text-white-500 sm:text-sm">{item.label}</p>
+              <p className="text-right text-sm leading-5 text-white-500 sm:mt-1 sm:text-left">{item.label}</p>
             </div>
           ))}
         </div>

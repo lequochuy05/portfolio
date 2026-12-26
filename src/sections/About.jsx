@@ -1,6 +1,8 @@
-import { Suspense, useState, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 
 import { profile, techStack } from '../constants/index.js';
+import useInView from '../hooks/useInView.js';
+import ThreeErrorBoundary from '../components/ThreeErrorBoundary.jsx';
 
 const Globe = lazy(() => import('react-globe.gl'));
 
@@ -8,6 +10,32 @@ const backendHighlights = ['API design', 'Database modeling', 'Authentication', 
 
 const About = () => {
   const [copyState, setCopyState] = useState('idle');
+  const [globeRef, isGlobeInView] = useInView({ rootMargin: '200px 0px' });
+  const [globeSize, setGlobeSize] = useState(320);
+
+  useEffect(() => {
+    const container = globeRef.current;
+    if (!container) return undefined;
+
+    const updateSize = (width) => {
+      if (!width) return;
+      const nextSize = Math.round(Math.min(Math.max(width, 220), 400));
+      setGlobeSize((current) => (current === nextSize ? current : nextSize));
+    };
+
+    updateSize(container.getBoundingClientRect().width);
+
+    if (typeof window.ResizeObserver === 'undefined') return undefined;
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        updateSize(entry.contentRect.width);
+      }
+    });
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [globeRef]);
 
   const handleCopy = async () => {
     try {
@@ -25,16 +53,16 @@ const About = () => {
   const copyLabel = copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Copy failed' : 'Copy email address';
 
   return (
-    <section className="c-space my-20" id="about">
+    <section className="c-space my-20 scroll-mt-28" id="about">
       <div className="mx-auto flex h-full max-w-6xl flex-col gap-16 md:gap-24">
         <div className="flex flex-col items-center gap-10 md:flex-row md:gap-20">
           <div className="flex w-full justify-center md:w-5/12">
             <div className="relative h-64 w-64 rounded-full border border-sky-300/40 bg-sky-400/10 p-2 shadow-glow md:h-80 md:w-80">
               <div className="absolute inset-6 -z-10 rounded-full bg-sky-400/20 blur-3xl" />
               <img
-                src="/assets/avt.png"
+                src="/assets/avt.webp"
                 alt={`${profile.name} portrait`}
-                className="h-full w-full rounded-full bg-black-200 object-cover"
+                className="h-full w-full rounded-full bg-black-200 object-cover object-top"
                 width="320"
                 height="320"
                 loading="lazy"
@@ -118,20 +146,40 @@ const About = () => {
             </div>
           </div>
 
-          <div className="relative z-10 flex h-[300px] w-full justify-center md:h-[400px] md:w-1/2 md:translate-y-10 md:scale-110">
-            <Suspense fallback={<div className="grid h-full w-full place-items-center text-white-600">Loading globe...</div>}>
-              <Globe
-                height={400}
-                width={400}
-                backgroundColor="rgba(0, 0, 0, 0)"
-                backgroundImageOpacity={0.5}
-                showAtmosphere
-                showGraticules
-                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-                labelsData={[{ lat: 16.0544, lng: 108.2022, text: profile.location, color: 'white', size: 100 }]}
-              />
-            </Suspense>
+          <div
+            ref={globeRef}
+            className="relative z-10 flex aspect-square w-full max-w-[400px] shrink-0 items-center justify-center md:w-1/2"
+          >
+            {isGlobeInView ? (
+              <ThreeErrorBoundary title="3D globe unavailable" requireReload>
+                <Suspense
+                  fallback={
+                    <div className="grid h-full w-full place-items-center text-sm text-white-600">
+                      Loading globe...
+                    </div>
+                  }
+                >
+                  <div className="grid h-full w-full place-items-center">
+                    <Globe
+                      height={globeSize}
+                      width={globeSize}
+                      backgroundColor="rgba(0, 0, 0, 0)"
+                      backgroundImageOpacity={0.5}
+                      showAtmosphere
+                      showGraticules
+                      globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+                      bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
+                      labelsData={[{ lat: 16.0544, lng: 108.2022, text: profile.location, color: 'white', size: 100 }]}
+                    />
+                  </div>
+                </Suspense>
+              </ThreeErrorBoundary>
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-full border border-sky-300/20 bg-sky-400/5 p-6 text-center">
+                <span className="canvas-loader" aria-hidden="true" />
+                <p className="text-sm text-white-600">Interactive globe loads when you scroll here.</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

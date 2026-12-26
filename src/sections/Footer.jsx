@@ -1,4 +1,4 @@
-import { navLinks, profile, socialLinks } from '../constants/index.js';
+import { cvOptions, navLinks, profile, socialLinks } from '../constants/index.js';
 
 const Footer = () => {
   return (
@@ -32,9 +32,21 @@ const Footer = () => {
 
       <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm font-medium tracking-wide text-white-500 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-        <a href={`mailto:${profile.email}`} className="focus-ring w-fit rounded-full px-3 py-2 text-sky-300 transition-colors hover:text-sky-200">
-          {profile.email}
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          {cvOptions.map((option) => (
+            <a
+              key={option.id}
+              href={option.href}
+              download={option.fileName}
+              className="focus-ring rounded-full px-3 py-1.5 text-white-600 transition-colors hover:text-white"
+            >
+              {option.label}
+            </a>
+          ))}
+          <a href={`mailto:${profile.email}`} className="focus-ring w-fit rounded-full px-3 py-2 text-sky-300 transition-colors hover:text-sky-200">
+            {profile.email}
+          </a>
+        </div>
       </div>
     </footer>
   );

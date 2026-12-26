@@ -132,7 +132,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="c-space my-20" id="contact">
+    <section className="c-space my-20 scroll-mt-28" id="contact">
       {alert.show && <Alert {...alert} onClose={dismissAlert} />}
 
       <div className="relative flex min-h-[720px] flex-col items-center justify-center py-10">

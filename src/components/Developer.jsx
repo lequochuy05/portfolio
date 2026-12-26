@@ -18,17 +18,15 @@ const Developer = ({ animationName = 'idle', ...props }) => {
 
   const { animations: idleAnimation } = useFBX('/models/animations/idle.fbx');
   const { animations: saluteAnimation } = useFBX('/models/animations/salute.fbx');
-  const { animations: clappingAnimation } = useFBX('/models/animations/clapping.fbx');
   const { animations: victoryAnimation } = useFBX('/models/animations/victory.fbx');
 
   const animationClips = useMemo(
     () => [
       namedClip(idleAnimation[0], 'idle'),
       namedClip(saluteAnimation[0], 'salute'),
-      namedClip(clappingAnimation[0], 'clapping'),
       namedClip(victoryAnimation[0], 'victory'),
     ],
-    [idleAnimation, saluteAnimation, clappingAnimation, victoryAnimation],
+    [idleAnimation, saluteAnimation, victoryAnimation],
   );
 
   const { actions } = useAnimations(animationClips, group);

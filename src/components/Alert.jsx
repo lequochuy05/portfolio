@@ -2,9 +2,9 @@ const Alert = ({ type, text, onClose }) => {
   const isDanger = type === 'danger';
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex max-w-[calc(100vw-2.5rem)] items-center justify-center">
+    <div className="fixed inset-x-4 bottom-5 z-50 flex items-center justify-center sm:left-auto sm:right-5 sm:max-w-sm">
       <div
-        className={`flex max-w-sm items-center gap-3 rounded-2xl border p-4 shadow-2xl backdrop-blur-xl ${
+        className={`flex w-full items-center gap-3 rounded-2xl border p-4 shadow-2xl backdrop-blur-xl ${
           isDanger ? 'border-red-400/30 bg-red-950/90 text-red-50' : 'border-sky-400/30 bg-sky-950/90 text-sky-50'
         }`}
         role={isDanger ? 'alert' : 'status'}
