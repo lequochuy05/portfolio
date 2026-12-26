@@ -1,73 +1,152 @@
-@import url('https://fonts.cdnfonts.com/css/general-sans');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --page-bg: #020617;
+  --surface: rgba(15, 23, 42, 0.72);
+  --surface-strong: rgba(30, 41, 59, 0.9);
+  --stroke: rgba(255, 255, 255, 0.1);
+  --accent: #38bdf8;
+}
 
 * {
   scroll-behavior: smooth;
 }
 
+html {
+  background: var(--page-bg);
+}
+
 body {
-  background: #020617;
-  font-family: 'General Sans', sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16), transparent 30rem),
+    radial-gradient(circle at 82% 18%, rgba(99, 102, 241, 0.14), transparent 28rem),
+    linear-gradient(135deg, #020617 0%, #07111f 52%, #020617 100%);
+  color: #f8fafc;
+  font-family: 'General Sans', Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), transparent 80%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+}
+
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-white/10 bg-black-200/60 shadow-card backdrop-blur-xl;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+  }
+
+  .btn {
+    @apply focus-ring inline-flex items-center justify-center gap-3 rounded-full border border-white/10 bg-sky-400 px-6 py-3 text-sm font-bold text-black shadow-[0_0_28px_rgba(56,189,248,0.28)] transition-all hover:-translate-y-0.5 hover:bg-sky-300 active:translate-y-0 active:scale-95 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-dark {
+    @apply focus-ring inline-flex items-center justify-center gap-3 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white-800 transition-all hover:-translate-y-0.5 hover:border-sky-300/40 hover:bg-sky-400/10 hover:text-white active:translate-y-0 active:scale-95;
+  }
+
+  .canvas-loader {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 3px solid rgba(148, 163, 184, 0.28);
+    border-top-color: #38bdf8;
+    border-right-color: #818cf8;
+    animation: spin-loader 0.9s linear infinite;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+  }
+
+  .logo-sharp {
+    image-rendering: -webkit-optimize-contrast;
+    filter: drop-shadow(0 8px 20px rgba(15, 23, 42, 0.28));
+  }
 }
 
 @layer utilities {
   .c-space {
-    @apply sm:px-10 px-5;
+    @apply px-5 sm:px-10;
   }
 
   .head-text {
-    @apply sm:text-4xl text-3xl font-semibold text-gray_gradient;
+    @apply text-gray_gradient text-3xl font-semibold sm:text-4xl;
   }
 
   .nav-ul {
-    @apply flex flex-col items-center gap-4 sm:flex-row md:gap-6 relative z-20;
+    @apply relative z-20 flex flex-col items-center gap-4 sm:flex-row md:gap-6;
   }
 
   .nav-li {
-    @apply text-neutral-400 hover:text-white font-generalsans max-sm:hover:bg-black-500 max-sm:w-full max-sm:rounded-md py-2 max-sm:px-5;
+    @apply max-sm:w-full rounded-full py-2 text-neutral-400 transition-colors hover:text-white max-sm:px-5 max-sm:hover:bg-black-400;
   }
 
   .nav-li_a {
-    @apply text-lg md:text-base hover:text-white transition-colors;
+    @apply focus-ring rounded-full px-3 py-2 text-lg transition-colors hover:text-white md:text-base;
   }
 
   .nav-sidebar {
-    @apply absolute top-[110%] mt-2 left-4 right-4 bg-black-200/95 backdrop-blur-lg rounded-2xl border border-white/10 shadow-2xl transition-all duration-300 ease-in-out overflow-hidden z-20 mx-auto sm:hidden block max-w-5xl;
+    @apply absolute left-4 right-4 top-[110%] z-20 mx-auto mt-2 block max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-black-200/95 shadow-2xl backdrop-blur-lg transition-all duration-300 ease-in-out sm:hidden;
   }
 
   .text-gray_gradient {
-    @apply bg-gradient-to-r from-sky-400 via-indigo-400 to-sky-300 bg-clip-text text-transparent drop-shadow-sm;
-  }
-
-  /* button component */
-  .btn {
-    @apply flex gap-4 items-center justify-center cursor-pointer p-3 rounded-md bg-black-300 transition-all active:scale-95 text-white mx-auto;
+    @apply bg-gradient-to-r from-sky-300 via-indigo-300 to-cyan-200 bg-clip-text text-transparent drop-shadow-sm;
   }
 
   .btn-ping {
-    @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75;
+    @apply absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75;
   }
 
   .btn-ping_dot {
-    @apply relative inline-flex rounded-full h-3 w-3 bg-sky-500;
+    @apply relative inline-flex h-3 w-3 rounded-full bg-sky-500;
   }
 
-  /* hero section */
   .hero_tag {
-    @apply text-center xl:text-6xl md:text-5xl sm:text-4xl text-3xl font-generalsans font-black !leading-normal;
+    @apply text-4xl font-black !leading-[0.95] tracking-[-0.06em] text-gray_gradient sm:text-5xl md:text-6xl xl:text-7xl;
   }
 
-  /* copy container */
   .copy-container {
-    @apply cursor-pointer flex justify-center items-center gap-2;
+    @apply focus-ring inline-flex items-center justify-center gap-2;
   }
 
-  /* footer */
   .social-icon {
-    @apply w-12 h-12 rounded-full flex justify-center items-center bg-black-300 border border-black-200;
+    @apply focus-ring flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black-200 transition-all hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-sky-400/10;
   }
 }
 
@@ -110,5 +189,27 @@ body {
 
   100% {
     transform: rotate(0deg);
+  }
+}
+
+@keyframes spin-loader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .waving-hand,
+  .canvas-loader {
+    animation: none !important;
   }
 }
