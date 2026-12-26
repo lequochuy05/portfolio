@@ -45,24 +45,75 @@ const Projects = () => {
       <div className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="glass-card relative order-2 h-96 overflow-hidden rounded-3xl md:h-[600px] lg:order-1">
           <div className="absolute inset-0 rounded-full bg-sky-400/5 blur-[120px]" />
-          <Canvas className="relative z-10" dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 42 }}>
-            <ambientLight intensity={Math.PI} />
-            <directionalLight position={[10, 10, 5]} />
-            <Center>
-              <Suspense fallback={<CanvasLoader />}>
-                <group scale={2.2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-                  <DemoComputer texture={currentProject.texture} />
-                </group>
-              </Suspense>
-            </Center>
-            <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} enablePan={false} />
-          </Canvas>
+          {currentProject.texture ? (
+            <Canvas className="relative z-10" dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 42 }}>
+              <ambientLight intensity={Math.PI} />
+              <directionalLight position={[10, 10, 5]} />
+              <Center>
+                <Suspense fallback={<CanvasLoader />}>
+                  <group scale={2.2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
+                    <DemoComputer texture={currentProject.texture} textureType={currentProject.textureType} />
+                  </group>
+                </Suspense>
+              </Center>
+              <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} enablePan={false} />
+            </Canvas>
+          ) : (
+            <div
+              className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-6 p-8 text-center"
+              style={{ backgroundImage: currentProject.spotlightGradient }}
+            >
+              <div className="absolute inset-0 bg-hero-grid bg-[length:36px_36px] opacity-25" aria-hidden="true" />
+              <div
+                className="relative rounded-2xl border border-white/20 p-5 shadow-lg backdrop-blur-3xl"
+                style={currentProject.logoStyle}
+              >
+                <img
+                  className="logo-sharp h-14 w-14 object-contain"
+                  src={currentProject.logo}
+                  alt={`${currentProject.title} logo`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="relative space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-300">
+                  Preview coming soon
+                </p>
+                <p className="font-generalsans text-2xl font-bold text-white md:text-3xl">
+                  {currentProject.title}
+                </p>
+                <p className="mx-auto max-w-sm text-sm leading-6 text-white-600">
+                  Screenshots and demo video will be added soon. Explore the repository to review the implementation.
+                </p>
+              </div>
+              <div className="relative flex flex-wrap items-center justify-center gap-2">
+                {currentProject.tags.map((tag) => (
+                  <span
+                    key={tag.id}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black-300/70 px-3.5 py-1.5 text-xs font-medium text-white-800"
+                  >
+                    <img src={tag.path} alt="" className="h-4 w-4 object-contain" loading="lazy" decoding="async" />
+                    {tag.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="glass-card relative order-1 flex flex-col gap-6 overflow-hidden rounded-3xl px-6 py-10 shadow-sky-400/10 sm:p-12 lg:order-2">
-          <div className="pointer-events-none absolute right-0 top-0 h-full w-full opacity-25 mix-blend-overlay">
-            <img src={currentProject.spotlight} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
-          </div>
+          {currentProject.spotlight ? (
+            <div className="pointer-events-none absolute right-0 top-0 h-full w-full opacity-25 mix-blend-overlay">
+              <img src={currentProject.spotlight} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
+            </div>
+          ) : (
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{ backgroundImage: currentProject.spotlightGradient }}
+              aria-hidden="true"
+            />
+          )}
 
           <div className="relative z-10 w-fit rounded-2xl border border-white/20 p-4 shadow-lg backdrop-blur-3xl" style={currentProject.logoStyle}>
             <img className="logo-sharp h-12 w-12 object-contain shadow-sm" src={currentProject.logo} alt={`${currentProject.title} logo`} loading="lazy" decoding="async" />
@@ -84,16 +135,33 @@ const Projects = () => {
               ))}
             </div>
 
-            <a
-              className="focus-ring group flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-white-600 transition-colors hover:text-white"
-              href={currentProject.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open ${currentProject.title} project`}
-            >
-              <span className="text-sm font-medium">Live Site</span>
-              <img src="/assets/arrow-up.png" alt="" className="h-3 w-3 transition-transform group-hover:-translate-y-1" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              {currentProject.liveUrl && (
+                <a
+                  className="focus-ring group flex cursor-pointer items-center gap-2 rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2 text-sky-100 transition-colors hover:bg-sky-400/20 hover:text-white"
+                  href={currentProject.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${currentProject.title} live demo`}
+                >
+                  <span className="text-sm font-medium">Live Demo</span>
+                  <img src="/assets/arrow-up.png" alt="" className="h-3 w-3 transition-transform group-hover:-translate-y-1" />
+                </a>
+              )}
+
+              {currentProject.repoUrl && (
+                <a
+                  className="focus-ring group flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-white-600 transition-colors hover:text-white"
+                  href={currentProject.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${currentProject.title} source code on GitHub`}
+                >
+                  <img src="/assets/github.svg" alt="" className="h-4 w-4 opacity-80 transition-opacity group-hover:opacity-100" />
+                  <span className="text-sm font-medium">Source Code</span>
+                </a>
+              )}
+            </div>
           </div>
 
           <div className="relative z-10 mt-6 flex items-center justify-between">

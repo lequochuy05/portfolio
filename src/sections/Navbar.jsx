@@ -39,7 +39,7 @@ const Navbar = () => {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
           >
-            <img src={isOpen ? 'assets/close.svg' : 'assets/menu.svg'} alt="" className="h-6 w-6" />
+            <img src={isOpen ? '/assets/close.svg' : '/assets/menu.svg'} alt="" className="h-6 w-6" />
           </button>
 
           <nav className="hidden sm:flex" aria-label="Primary navigation">

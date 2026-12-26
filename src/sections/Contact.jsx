@@ -1,24 +1,94 @@
 import emailjs from '@emailjs/browser';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import useAlert from '../hooks/useAlert.js';
 import Alert from '../components/Alert.jsx';
 import { profile } from '../constants/index.js';
 
+const NAME_MIN_LENGTH = 2;
+const NAME_MAX_LENGTH = 100;
+const EMAIL_MAX_LENGTH = 254;
+const MESSAGE_MIN_LENGTH = 10;
+const MESSAGE_MAX_LENGTH = 2000;
+const SUCCESS_TOAST_MS = 3000;
+const ERROR_TOAST_MS = 5000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const Contact = () => {
   const formRef = useRef();
+  const alertTimeoutRef = useRef(null);
 
   const { alert, showAlert, hideAlert } = useAlert();
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
+  const clearAlertTimeout = () => {
+    if (alertTimeoutRef.current) {
+      clearTimeout(alertTimeoutRef.current);
+      alertTimeoutRef.current = null;
+    }
+  };
+
+  const dismissAlert = () => {
+    clearAlertTimeout();
+    hideAlert();
+  };
+
+  const displayAlert = ({ text, type, duration }) => {
+    clearAlertTimeout();
+    showAlert({ text, type });
+    alertTimeoutRef.current = setTimeout(() => {
+      alertTimeoutRef.current = null;
+      hideAlert();
+    }, duration);
+  };
+
+  useEffect(() => {
+    return () => clearAlertTimeout();
+  }, []);
+
   const handleChange = ({ target: { name, value } }) => {
-    setForm({ ...form, [name]: value });
+    setForm((current) => ({ ...current, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (loading) return;
+
+    const trimmedForm = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim(),
+    };
+
+    if (trimmedForm.name.length < NAME_MIN_LENGTH) {
+      displayAlert({
+        text: `Please enter your name (at least ${NAME_MIN_LENGTH} characters).`,
+        type: 'danger',
+        duration: ERROR_TOAST_MS,
+      });
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(trimmedForm.email)) {
+      displayAlert({
+        text: 'Please enter a valid email address.',
+        type: 'danger',
+        duration: ERROR_TOAST_MS,
+      });
+      return;
+    }
+
+    if (trimmedForm.message.length < MESSAGE_MIN_LENGTH) {
+      displayAlert({
+        text: `Please enter a message (at least ${MESSAGE_MIN_LENGTH} characters).`,
+        type: 'danger',
+        duration: ERROR_TOAST_MS,
+      });
+      return;
+    }
+
     setLoading(true);
 
     emailjs
@@ -26,40 +96,36 @@ const Contact = () => {
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
-          from_name: form.name,
+          from_name: trimmedForm.name,
           to_name: profile.alias,
-          from_email: form.email,
+          from_email: trimmedForm.email,
           to_email: profile.email,
-          message: form.message,
+          message: trimmedForm.message,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       .then(
         () => {
           setLoading(false);
-          showAlert({
-            show: true,
+          setForm({
+            name: '',
+            email: '',
+            message: '',
+          });
+          displayAlert({
             text: 'Thank you for your message! I will get back to you soon.',
             type: 'success',
+            duration: SUCCESS_TOAST_MS,
           });
-
-          setTimeout(() => {
-            hideAlert();
-            setForm({
-              name: '',
-              email: '',
-              message: '',
-            });
-          }, 3000);
         },
         (error) => {
           setLoading(false);
           console.error(error);
 
-          showAlert({
-            show: true,
+          displayAlert({
             text: "I didn't receive your message. Please email me directly instead.",
             type: 'danger',
+            duration: ERROR_TOAST_MS,
           });
         },
       );
@@ -67,7 +133,7 @@ const Contact = () => {
 
   return (
     <section className="c-space my-20" id="contact">
-      {alert.show && <Alert {...alert} />}
+      {alert.show && <Alert {...alert} onClose={dismissAlert} />}
 
       <div className="relative flex min-h-[720px] flex-col items-center justify-center py-10">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vw] max-h-[600px] w-[60vw] max-w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/10 blur-[120px]" />
@@ -93,6 +159,7 @@ const Contact = () => {
                 value={form.name}
                 onChange={handleChange}
                 required
+                maxLength={NAME_MAX_LENGTH}
                 className="focus-ring w-full rounded-xl border border-white/5 bg-black-300 px-5 py-3 text-white shadow-inner transition-all placeholder:text-white-600 focus:border-sky-400 md:px-6 md:py-4"
                 placeholder="What should I call you?"
               />
@@ -107,6 +174,7 @@ const Contact = () => {
                 value={form.email}
                 onChange={handleChange}
                 required
+                maxLength={EMAIL_MAX_LENGTH}
                 className="focus-ring w-full rounded-xl border border-white/5 bg-black-300 px-5 py-3 text-white shadow-inner transition-all placeholder:text-white-600 focus:border-sky-400 md:px-6 md:py-4"
                 placeholder="Where can I reach you?"
               />
@@ -120,6 +188,7 @@ const Contact = () => {
                 value={form.message}
                 onChange={handleChange}
                 required
+                maxLength={MESSAGE_MAX_LENGTH}
                 rows={5}
                 className="focus-ring w-full resize-none rounded-xl border border-white/5 bg-black-300 px-5 py-3 text-white shadow-inner transition-all placeholder:text-white-600 focus:border-sky-400 md:px-6 md:py-4"
                 placeholder="Hi Huy, I want to talk about a backend opportunity..."

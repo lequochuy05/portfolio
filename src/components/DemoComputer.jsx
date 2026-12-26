@@ -1,25 +1,41 @@
 import { useRef } from 'react';
-import { useGLTF, useVideoTexture } from '@react-three/drei';
+import { useGLTF, useTexture, useVideoTexture } from '@react-three/drei';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-const FALLBACK_TEXTURE = '/textures/project/project1.mp4';
+const VideoScreenMaterial = ({ src }) => {
+  const txt = useVideoTexture(src);
+  return <meshBasicMaterial map={txt} map-flipY={false} toneMapped={false} />;
+};
 
-const DemoComputer = ({ texture = FALLBACK_TEXTURE, ...props }) => {
+const ImageScreenMaterial = ({ src }) => {
+  const txt = useTexture(src);
+  return <meshBasicMaterial map={txt} map-flipY={false} toneMapped={false} />;
+};
+
+const isVideoPath = (src, textureType) => {
+  if (textureType === 'video') return true;
+  if (textureType === 'image') return false;
+  return /\.(mp4|webm|ogg)$/i.test(src);
+};
+
+const DemoComputer = ({ texture, textureType, ...props }) => {
   const group = useRef();
   const { nodes, materials } = useGLTF('/models/computer.glb');
 
-  const txt = useVideoTexture(texture || FALLBACK_TEXTURE);
-
   useGSAP(() => {
-    if (!group.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!texture || !group.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.from(group.current.rotation, {
       y: Math.PI / 2,
       duration: 1,
       ease: 'power3.out',
     });
-  }, [txt]);
+  }, [texture]);
+
+  if (!texture) return null;
+
+  const renderAsVideo = isVideoPath(texture, textureType);
 
   return (
     <group ref={group} {...props} dispose={null}>
@@ -32,7 +48,7 @@ const DemoComputer = ({ texture = FALLBACK_TEXTURE, ...props }) => {
           rotation={[1.571, -0.005, 0.031]}
           scale={[0.661, 0.608, 0.401]}
         >
-          <meshBasicMaterial map={txt} map-flipY={false} toneMapped={false} />
+          {renderAsVideo ? <VideoScreenMaterial src={texture} /> : <ImageScreenMaterial src={texture} />}
         </mesh>
         <group name="RootNode" position={[0, 1.093, 0]} rotation={[-Math.PI / 2, 0, -0.033]} scale={0.045}>
           <group

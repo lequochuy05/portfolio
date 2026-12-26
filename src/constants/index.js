@@ -61,24 +61,25 @@ export const socialLinks = [
   { name: 'Facebook', href: profile.facebook, icon: '/assets/facebook.svg' },
 ];
 
-const sharedProjectTexture = '/textures/project/project1.mp4';
-const sharedSpotlight = '/assets/spotlight1.png';
-
 export const myProjects = [
   {
     title: 'QR Ordering System',
-    desc: 'An event-driven F&B ordering platform that moves customers from table QR scan to kitchen updates in a realtime workflow.',
+    desc: 'An event-driven F&B platform capable of handling real-time, concurrent orders. It replaces traditional waitstaff with a direct-to-kitchen QR flow, reducing order latency by ~70%.',
     subdesc:
-      'Engineered with Java, Spring Boot, WebSockets, PostgreSQL, and React. The system models tables, orders, option groups, partial updates, and concurrent order states with a clean API-first architecture.',
-    href: 'https://order-by-qr.vercel.app/menu?tableCode=c21edc13d371',
-    texture: sharedProjectTexture,
+      'Engineered with Java, Spring Boot, WebSockets, PostgreSQL, and React. Solves concurrency & state sync ensuring < 200ms updates, with a normalized schema handling variable options and partial PATCH endpoints.',
+    liveUrl: 'https://wqros.app',
+    repoUrl: 'https://github.com/lequochuy05/order_by_qr',
+    texture: '/textures/project/project1.mp4',
+    textureType: 'video',
     logo: '/assets/project-logo.png',
     logoStyle: {
       backgroundColor: '#2A1816',
       border: '0.2px solid #36201D',
       boxShadow: '0px 0px 60px 0px #AA3C304D',
     },
-    spotlight: sharedSpotlight,
+    spotlight: '/assets/spotlight1.png',
+    spotlightGradient:
+      'radial-gradient(circle at top right, rgba(170, 60, 48, 0.28), transparent 62%)',
     tags: [
       {
         id: 1,
@@ -102,15 +103,19 @@ export const myProjects = [
     desc: 'A native Android commerce app focused on secure state management, authenticated flows, and reliable shopping cart behavior.',
     subdesc:
       'Developed with Kotlin, Android SDK, and Firebase. Firestore powers synchronized product, cart, and checkout states while Firebase Auth handles account access and user sessions.',
-    href: 'https://github.com/lequochuy05/Onix',
-    texture: sharedProjectTexture,
+    liveUrl: null,
+    repoUrl: 'https://github.com/lequochuy05/Onix',
+    texture: null,
+    textureType: null,
     logo: '/assets/project-logo.png',
     logoStyle: {
       backgroundColor: '#13202F',
       border: '0.2px solid #17293E',
       boxShadow: '0px 0px 60px 0px #2F67B64D',
     },
-    spotlight: sharedSpotlight,
+    spotlight: null,
+    spotlightGradient:
+      'radial-gradient(circle at top right, rgba(47, 103, 182, 0.34), transparent 62%)',
     tags: [
       {
         id: 1,
@@ -129,15 +134,19 @@ export const myProjects = [
     desc: 'A booking and administration system that models rooms, reservations, payment states, and internal staff workflows.',
     subdesc:
       'Built with PHP, MySQL, JavaScript, and HTML/CSS. The application includes custom role-based access control to separate Admin and Staff permissions across operational screens.',
-    href: 'https://github.com/lequochuy05/HotelManagement',
-    texture: sharedProjectTexture,
+    liveUrl: null,
+    repoUrl: 'https://github.com/lequochuy05/HotelManagement',
+    texture: null,
+    textureType: null,
     logo: '/assets/project-logo.png',
     logoStyle: {
       backgroundColor: '#0E1F1F',
       border: '0.2px solid #0E2D2D',
       boxShadow: '0px 0px 60px 0px #2D88714D',
     },
-    spotlight: sharedSpotlight,
+    spotlight: null,
+    spotlightGradient:
+      'radial-gradient(circle at top right, rgba(45, 136, 113, 0.34), transparent 62%)',
     tags: [
       {
         id: 1,
