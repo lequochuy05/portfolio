@@ -8,7 +8,8 @@ import WorkExperience from './sections/Experience.jsx';
 
 const App = () => {
   return (
-    <main className="max-w-7xl mx-auto relative">
+    <main className="relative mx-auto max-w-7xl overflow-hidden">
+      <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-sky-400/10 blur-[140px]" />
       <Navbar />
       <Hero />
       <About />

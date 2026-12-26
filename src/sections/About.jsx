@@ -1,97 +1,125 @@
 import { Suspense, useState, lazy } from 'react';
 
-import Button from '../components/Button.jsx';
+import { profile, techStack } from '../constants/index.js';
 
 const Globe = lazy(() => import('react-globe.gl'));
 
-const techList = [
-  { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
-  { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
-  { name: 'Tailwind', icon: 'assets/tailwindcss.png' },
-  { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
-  { name: 'Spring Boot', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg' },
-  { name: 'ReactJS', icon: 'assets/react.svg' },
-  { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
-  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
-  { name: 'JWT', icon: 'https://cdn.worldvectorlogo.com/logos/jwt-3.svg' },
-  { name: 'WebSocket', icon: 'https://cdn.worldvectorlogo.com/logos/websocket.svg' },
-];
+const backendHighlights = ['API design', 'Database modeling', 'Authentication', 'Realtime systems'];
 
 const About = () => {
-  const [hasCopied, setHasCopied] = useState(false);
+  const [copyState, setCopyState] = useState('idle');
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText('wuchuy05.dev@gmail.com');
-    setHasCopied(true);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopyState('copied');
+    } catch {
+      setCopyState('failed');
+    }
 
     setTimeout(() => {
-      setHasCopied(false);
-    }, 2000);
+      setCopyState('idle');
+    }, 2200);
   };
+
+  const copyLabel = copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Copy failed' : 'Copy email address';
 
   return (
     <section className="c-space my-20" id="about">
-      <div className="flex flex-col gap-16 md:gap-24 h-full max-w-6xl mx-auto">
-
-        {/* Block 1: Introduction */}
-        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-20">
-          <div className="w-full md:w-5/12 flex justify-center">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-2 border-sky-400/50 p-2 shadow-[0_0_40px_rgba(56,189,248,0.15)]">
-              <img src="assets/avt.png" alt="avt" className="w-full h-full object-cover rounded-full bg-black-200" />
+      <div className="mx-auto flex h-full max-w-6xl flex-col gap-16 md:gap-24">
+        <div className="flex flex-col items-center gap-10 md:flex-row md:gap-20">
+          <div className="flex w-full justify-center md:w-5/12">
+            <div className="relative h-64 w-64 rounded-full border border-sky-300/40 bg-sky-400/10 p-2 shadow-glow md:h-80 md:w-80">
+              <div className="absolute inset-6 -z-10 rounded-full bg-sky-400/20 blur-3xl" />
+              <img
+                src="/assets/avt.png"
+                alt={`${profile.name} portrait`}
+                className="h-full w-full rounded-full bg-black-200 object-cover"
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
-          <div className="w-full md:w-7/12 flex flex-col gap-6 text-center md:text-left">
-            <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Who I Am?</h2>
-            <div className="h-1 w-20 bg-sky-400 rounded-full mx-auto md:mx-0"></div>
-            <p className="text-white-600 text-lg md:text-xl leading-relaxed">
-              I am a third-year Information Technology student at <strong className="text-white">Vietnam - Korea University (VKU)</strong>. I love solving problems and building things through code.
-            </p>
-            <p className="text-white-600 text-lg md:text-xl leading-relaxed">
-              Programming isn&apos;t just my profession — it&apos;s my passion. I enjoy exploring new technologies and enhancing my skills.
-            </p>
-          </div>
-        </div>
 
-        {/* Block 2: Skills & Tech Stack */}
-        <div className="flex flex-col md:flex-row-reverse items-center gap-10 md:gap-20">
-          <div className="w-full md:w-5/12 flex justify-center relative">
-            <div className="absolute inset-0 bg-sky-400/20 blur-[100px] rounded-full"></div>
-          </div>
-          <div className="w-full md:w-7/12 flex flex-col gap-6 text-center md:text-left">
-            <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Tech Stack</h2>
-            <div className="h-1 w-20 bg-indigo-400 rounded-full mx-auto md:mx-0"></div>
-            <p className="text-white-600 text-lg md:text-xl leading-relaxed">
-              I specialize in building robust backend systems and beautiful frontend interfaces, using a modern stack.
+          <div className="flex w-full flex-col gap-6 text-center md:w-7/12 md:text-left">
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">About me</p>
+            <h2 className="font-generalsans text-3xl font-bold text-white md:text-5xl">I build backend systems that are clear, reliable, and ready to scale.</h2>
+            <div className="mx-auto h-1 w-20 rounded-full bg-sky-400 md:mx-0" />
+            <p className="text-lg leading-relaxed text-white-600 md:text-xl">
+              I am a third-year Information Technology student at <strong className="text-white">Vietnam - Korea University (VKU)</strong>, focused on Java, Spring Boot, relational databases, and practical system design.
             </p>
-            <div className="flex flex-wrap gap-3 mt-2 justify-center md:justify-start">
-              {techList.map(({ name, icon }) => (
-                <div key={name} className="flex items-center gap-2 px-5 py-2.5 bg-black-200 border border-white/10 shadow-lg rounded-full text-white-800 text-sm font-medium tracking-wide">
-                  <img src={icon} alt={name} className="w-5 h-5 object-contain" />
-                  <span>{name}</span>
-                </div>
+            <p className="text-lg leading-relaxed text-white-600 md:text-xl">
+              I enjoy translating real workflow problems into clean APIs, maintainable data models, and responsive interfaces that make the system easy to use.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+              {backendHighlights.map((item) => (
+                <span key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white-700">
+                  {item}
+                </span>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Block 3: Location & Contact */}
-        <div className="flex flex-col md:flex-row items-center gap-10 bg-black-200/50 p-6 md:p-12 rounded-3xl border border-white/5 relative overflow-hidden mt-10 shadow-2xl">
-          <div className="w-full md:w-1/2 z-10 flex flex-col gap-6 sm:items-start items-center text-center sm:text-left">
-            <h2 className="text-3xl md:text-5xl font-bold text-white font-generalsans">Location</h2>
-            <p className="text-white-600 text-lg md:text-xl">
-              Based in Da Nang, Vietnam
+        <div className="grid items-stretch gap-8 md:grid-cols-[1.3fr_0.7fr]">
+          <div className="glass-card rounded-3xl p-6 md:p-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-indigo-300">Tech stack</p>
+            <h2 className="mt-4 font-generalsans text-3xl font-bold text-white md:text-5xl">Tools I use to ship systems</h2>
+            <p className="mt-5 text-lg leading-relaxed text-white-600">
+              My stack is backend-first, with enough frontend craft to present and test ideas end-to-end.
             </p>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {techStack.map(({ name, icon }) => (
+                <div key={name} className="group flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-black-300/50 px-3 py-4 text-center shadow-lg transition-all hover:-translate-y-1 hover:border-sky-300/40 hover:bg-black-400">
+                  <img src={icon} alt="" className="h-8 w-8 object-contain transition-transform group-hover:scale-110" loading="lazy" decoding="async" />
+                  <span className="text-sm font-medium tracking-wide text-white-800">{name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            <div className="space-y-3 mt-4 w-full flex flex-col sm:items-start items-center">
-              <p className="text-white-500 font-medium tracking-widest uppercase text-sm">Say Hello</p>
-              <div className="copy-container bg-black-300 w-fit px-6 py-4 rounded-xl border border-white/10 transition-all hover:bg-black-400 shadow-lg" onClick={handleCopy}>
-                <img src={hasCopied ? 'assets/tick.svg' : 'assets/copy.svg'} alt="copy" className="w-5 h-5" />
-                <p className="lg:text-xl md:text-lg font-medium text-white">wuchuy05.dev@gmail.com</p>
+          <div className="glass-card relative overflow-hidden rounded-3xl p-6 md:p-8">
+            <div className="absolute inset-0 bg-radial-soft opacity-70" />
+            <div className="relative flex h-full flex-col justify-between gap-8">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">Focus</p>
+                <p className="mt-4 text-4xl font-black text-white">Backend</p>
+                <p className="mt-3 text-white-600">Java · Spring Boot · SQL · APIs · Realtime</p>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-black-100/70 p-5">
+                <p className="text-sm text-white-500">Current goal</p>
+                <p className="mt-2 text-lg font-semibold text-white">Contribute to production-grade backend teams and learn from senior engineers.</p>
               </div>
             </div>
           </div>
-          <div className="w-full md:w-1/2 flex justify-center h-[300px] md:h-[400px] relative z-10 scale-[1.2] md:scale-125 transform translate-y-10 md:translate-y-16">
-            <Suspense fallback={<div className="text-white">Loading globe...</div>}>
+        </div>
+
+        <div className="glass-card relative mt-4 flex flex-col items-center gap-10 overflow-hidden rounded-3xl p-6 shadow-2xl md:flex-row md:p-12">
+          <div className="absolute inset-0 bg-sky-400/5" />
+          <div className="z-10 flex w-full flex-col gap-6 text-center sm:items-start sm:text-left md:w-1/2">
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">Location</p>
+            <h2 className="font-generalsans text-3xl font-bold text-white md:text-5xl">{profile.location}</h2>
+            <p className="text-lg text-white-600 md:text-xl">Available for remote-friendly collaboration and backend internship opportunities.</p>
+
+            <div className="mt-2 flex w-full flex-col items-center space-y-3 sm:items-start">
+              <p className="text-sm font-medium uppercase tracking-widest text-white-500">Say hello</p>
+              <button
+                type="button"
+                className="copy-container w-fit rounded-xl border border-white/10 bg-black-300 px-6 py-4 shadow-lg transition-all hover:bg-black-400"
+                onClick={handleCopy}
+                aria-label={`${copyLabel}: ${profile.email}`}
+              >
+                <img src={copyState === 'copied' ? '/assets/tick.svg' : '/assets/copy.svg'} alt="" className="h-5 w-5" />
+                <span className="font-medium text-white md:text-lg lg:text-xl">{profile.email}</span>
+              </button>
+              <span className="sr-only" aria-live="polite">{copyLabel}</span>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex h-[300px] w-full justify-center md:h-[400px] md:w-1/2 md:translate-y-10 md:scale-110">
+            <Suspense fallback={<div className="grid h-full w-full place-items-center text-white-600">Loading globe...</div>}>
               <Globe
                 height={400}
                 width={400}
@@ -101,7 +129,7 @@ const About = () => {
                 showGraticules
                 globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
                 bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-                labelsData={[{ lat: 16.0544, lng: 108.2022, text: 'Da Nang, Vietnam', color: 'white', size: 100 }]}
+                labelsData={[{ lat: 16.0544, lng: 108.2022, text: profile.location, color: 'white', size: 100 }]}
               />
             </Suspense>
           </div>

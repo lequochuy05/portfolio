@@ -10,54 +10,62 @@ const Developer = lazy(() => import('../components/Developer.jsx'));
 const WorkExperience = () => {
   const [animationName, setAnimationName] = useState('idle');
 
+  const setItemAnimation = (animation) => setAnimationName(animation.toLowerCase());
+
   return (
     <section className="c-space my-20" id="experience">
       <div className="w-full text-white-600">
-        <p className="head-text text-center lg:text-left">Education</p>
+        <div className="flex flex-col gap-3 text-center lg:text-left">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">Journey</p>
+          <h2 className="head-text">Experience</h2>
+          <p className="max-w-2xl text-lg leading-8 text-white-600">
+            A snapshot of my current learning path, technical focus, and the kind of engineering work I want to grow into.
+          </p>
+        </div>
 
-        <div className="grid lg:grid-cols-3 grid-cols-1 gap-8 mt-12 max-w-7xl mx-auto">
-          {/* Work Content on the Left */}
-          <div className="col-span-2 rounded-3xl bg-black-200/50 border border-white/10 shadow-2xl relative z-10 overflow-hidden order-2 lg:order-1 backdrop-blur-md">
-            <div className="sm:p-10 p-6 flex flex-col gap-4">
-              {workExperiences.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => setAnimationName(item.animation.toLowerCase())}
-                  onPointerOver={() => setAnimationName(item.animation.toLowerCase())}
+        <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="glass-card order-2 col-span-2 overflow-hidden rounded-3xl lg:order-1">
+            <div className="flex flex-col gap-4 p-6 sm:p-10">
+              {workExperiences.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  onClick={() => setItemAnimation(item.animation)}
+                  onFocus={() => setItemAnimation(item.animation)}
+                  onBlur={() => setAnimationName('idle')}
+                  onPointerOver={() => setItemAnimation(item.animation)}
                   onPointerOut={() => setAnimationName('idle')}
-                  className="group flex gap-6 px-6 py-8 rounded-2xl hover:bg-black-300/50 transition-all cursor-pointer border border-transparent hover:border-white/5 relative overflow-hidden">
+                  className="focus-ring group relative flex w-full cursor-pointer gap-5 overflow-hidden rounded-2xl border border-transparent px-5 py-6 text-left transition-all hover:border-white/10 hover:bg-black-300/50 sm:gap-6 sm:px-6 sm:py-8"
+                >
+                  <div className="absolute bottom-0 left-0 top-0 w-1 rounded-r-lg bg-sky-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
 
-                  {/* Highlight bar on the left */}
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-sky-400 opacity-0 group-hover:opacity-100 transition-opacity rounded-r-lg"></div>
-
-                  <div className="flex flex-col h-full justify-start items-center relative z-10">
-                    <div className="w-16 h-16 rounded-2xl p-2.5 bg-black-300 border border-white/10 shadow-md">
-                      <img className="w-full h-full object-contain" src={item.icon} alt={item.name} />
+                  <div className="relative z-10 flex h-full flex-col items-center justify-start">
+                    <div className="h-16 w-16 rounded-2xl border border-white/10 bg-black-300 p-2.5 shadow-md">
+                      <img className="h-full w-full object-contain" src={item.icon} alt="" loading="lazy" decoding="async" />
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-2 relative z-10">
-                    <p className="text-xl md:text-2xl font-bold text-white tracking-wide">{item.name}</p>
-                    <p className="text-sm md:text-base text-sky-300 font-medium">
-                      {item.pos} <span className="text-white-600 mx-2">•</span> <span className="text-white-500">{item.duration}</span>
+                  <div className="relative z-10 flex flex-col gap-2">
+                    <p className="text-xl font-bold tracking-wide text-white md:text-2xl">{item.name}</p>
+                    <p className="text-sm font-medium text-sky-300 md:text-base">
+                      {item.pos} <span className="mx-2 text-white-600">•</span> <span className="text-white-500">{item.duration}</span>
                     </p>
-                    <p className="group-hover:text-white transition-all ease-in-out duration-500 text-base leading-relaxed mt-2 text-white-600">
+                    <p className="mt-2 text-base leading-relaxed text-white-600 transition-all duration-500 ease-in-out group-hover:text-white group-focus-visible:text-white">
                       {item.title}
                     </p>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
 
-          {/* 3D Canvas on the Right */}
-          <div className="col-span-1 rounded-3xl bg-black-200/50 border border-white/10 shadow-lg relative lg:min-h-[500px] h-96 order-1 lg:order-2 overflow-hidden">
-            <div className="absolute inset-0 bg-indigo-400/5 blur-[100px] rounded-full pointer-events-none"></div>
-            <Canvas className="relative z-10">
+          <div className="glass-card relative order-1 col-span-1 h-96 overflow-hidden rounded-3xl lg:order-2 lg:min-h-[520px]">
+            <div className="pointer-events-none absolute inset-0 rounded-full bg-indigo-400/5 blur-[100px]" />
+            <Canvas className="relative z-10" dpr={[1, 1.5]} camera={{ position: [0, 0, 6], fov: 45 }}>
               <ambientLight intensity={7} />
               <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
               <directionalLight position={[10, 10, 10]} intensity={1} />
-              <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} />
+              <OrbitControls enableZoom={false} enablePan={false} maxPolarAngle={Math.PI / 2} />
 
               <Suspense fallback={<CanvasLoader />}>
                 <Developer position-y={-3} scale={3} animationName={animationName} />

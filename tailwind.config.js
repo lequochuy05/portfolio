@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        generalsans: ['General Sans', 'sans-serif'],
+        generalsans: ['General Sans', 'Inter', 'sans-serif'],
       },
       colors: {
         black: {
@@ -12,6 +12,7 @@ export default {
           100: '#020617',
           200: '#0f172a',
           300: '#1e293b',
+          400: '#273449',
           500: '#334155',
           600: '#475569',
         },
@@ -23,8 +24,14 @@ export default {
           500: '#64748b',
         },
       },
+      boxShadow: {
+        glow: '0 0 60px rgba(56, 189, 248, 0.18)',
+        card: '0 24px 80px rgba(2, 6, 23, 0.45)',
+      },
       backgroundImage: {
-        terminal: "url('/assets/terminal.png')",
+        'hero-grid':
+          'linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px)',
+        'radial-soft': 'radial-gradient(circle at center, rgba(56, 189, 248, 0.14), transparent 58%)',
       },
     },
   },

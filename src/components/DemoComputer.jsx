@@ -1,22 +1,19 @@
-import { useRef, useEffect } from 'react';
-import { useGLTF, useAnimations, useVideoTexture } from '@react-three/drei';
+import { useRef } from 'react';
+import { useGLTF, useVideoTexture } from '@react-three/drei';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-const DemoComputer = (props) => {
+const FALLBACK_TEXTURE = '/textures/project/project1.mp4';
+
+const DemoComputer = ({ texture = FALLBACK_TEXTURE, ...props }) => {
   const group = useRef();
-  const { nodes, materials, animations } = useGLTF('/models/computer.glb');
-  const { actions } = useAnimations(animations, group);
+  const { nodes, materials } = useGLTF('/models/computer.glb');
 
-  const txt = useVideoTexture('/textures/project/project1.mp4');
-
-  useEffect(() => {
-    if (txt) {
-      txt.flipY = false;
-    }
-  }, [txt]);
+  const txt = useVideoTexture(texture || FALLBACK_TEXTURE);
 
   useGSAP(() => {
+    if (!group.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     gsap.from(group.current.rotation, {
       y: Math.PI / 2,
       duration: 1,
@@ -29,14 +26,13 @@ const DemoComputer = (props) => {
       <group name="Scene">
         <mesh
           name="monitor-screen"
-          // castShadow
-          // receiveShadow
           geometry={nodes['monitor-screen'].geometry}
           material={nodes['monitor-screen'].material}
           position={[0.127, 1.831, 0.511]}
           rotation={[1.571, -0.005, 0.031]}
-          scale={[0.661, 0.608, 0.401]}>
-          <meshBasicMaterial map={txt} toneMapped={false} />
+          scale={[0.661, 0.608, 0.401]}
+        >
+          <meshBasicMaterial map={txt} map-flipY={false} toneMapped={false} />
         </mesh>
         <group name="RootNode" position={[0, 1.093, 0]} rotation={[-Math.PI / 2, 0, -0.033]} scale={0.045}>
           <group
@@ -74,60 +70,45 @@ const DemoComputer = (props) => {
           name="Monitor-B-_computer_0"
           position={[0.266, 1.132, 0.051]}
           rotation={[0, -0.033, 0]}
-          scale={[0.042, 0.045, 0.045]}>
+          scale={[0.042, 0.045, 0.045]}
+        >
           <mesh
             name="Monitor-B-_computer_0_1"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_1'].geometry}
             material={materials.computer}
           />
           <mesh
             name="Monitor-B-_computer_0_2"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_2'].geometry}
             material={materials.base__0}
           />
           <mesh
             name="Monitor-B-_computer_0_3"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_3'].geometry}
             material={materials.Material_36}
           />
           <mesh
             name="Monitor-B-_computer_0_4"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_4'].geometry}
             material={materials.Material_35}
           />
           <mesh
             name="Monitor-B-_computer_0_5"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_5'].geometry}
             material={materials.Material_34}
           />
           <mesh
             name="Monitor-B-_computer_0_6"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_6'].geometry}
             material={materials.keys}
           />
           <mesh
             name="Monitor-B-_computer_0_7"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_7'].geometry}
             material={materials.keys2}
           />
           <mesh
             name="Monitor-B-_computer_0_8"
-            // castShadow
-            // receiveShadow
             geometry={nodes['Monitor-B-_computer_0_8'].geometry}
             material={materials.Material_37}
           />

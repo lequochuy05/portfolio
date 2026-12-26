@@ -1,3 +1,14 @@
+export const profile = {
+  name: 'Le Quoc Huy',
+  alias: 'WucHuy',
+  role: 'Backend Developer',
+  email: 'wuchuy05.dev@gmail.com',
+  location: 'Da Nang, Vietnam',
+  availability: 'Open to backend internship opportunities',
+  github: 'https://github.com/lequochuy05',
+  facebook: 'https://www.facebook.com/lqh205',
+};
+
 export const navLinks = [
   {
     id: 1,
@@ -16,26 +27,58 @@ export const navLinks = [
   },
   {
     id: 4,
+    name: 'Experience',
+    href: '#experience',
+  },
+  {
+    id: 5,
     name: 'Contact',
     href: '#contact',
   },
 ];
 
+export const heroStats = [
+  { value: '03+', label: 'Production-style projects' },
+  { value: '10+', label: 'Core technologies' },
+  { value: '24/7', label: 'Learning mindset' },
+];
+
+export const techStack = [
+  { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
+  { name: 'Spring Boot', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg' },
+  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
+  { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
+  { name: 'JWT', icon: 'https://cdn.worldvectorlogo.com/logos/jwt-3.svg' },
+  { name: 'WebSocket', icon: 'https://cdn.worldvectorlogo.com/logos/websocket.svg' },
+  { name: 'React', icon: '/assets/react.svg' },
+  { name: 'Tailwind', icon: '/assets/tailwindcss.png' },
+  { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+  { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+];
+
+export const socialLinks = [
+  { name: 'GitHub', href: profile.github, icon: '/assets/github.svg' },
+  { name: 'Facebook', href: profile.facebook, icon: '/assets/facebook.svg' },
+];
+
+const sharedProjectTexture = '/textures/project/project1.mp4';
+const sharedSpotlight = '/assets/spotlight1.png';
+
 export const myProjects = [
   {
     title: 'QR Ordering System',
-    desc: 'An event-driven F&B platform capable of handling real-time, concurrent orders. It replaces traditional waitstaff with a direct-to-kitchen QR flow, reducing order latency by ~70%.',
+    desc: 'An event-driven F&B ordering platform that moves customers from table QR scan to kitchen updates in a realtime workflow.',
     subdesc:
-      'Engineered with Java, Spring Boot, WebSockets, PostgreSQL, and React. Solves concurrency & state sync ensuring < 200ms updates, with a normalized schema handling variable options and partial PATCH endpoints.',
+      'Engineered with Java, Spring Boot, WebSockets, PostgreSQL, and React. The system models tables, orders, option groups, partial updates, and concurrent order states with a clean API-first architecture.',
     href: 'https://order-by-qr.vercel.app/menu?tableCode=c21edc13d371',
-    texture: '/textures/project/project1.mp4',
+    texture: sharedProjectTexture,
     logo: '/assets/project-logo.png',
     logoStyle: {
       backgroundColor: '#2A1816',
       border: '0.2px solid #36201D',
       boxShadow: '0px 0px 60px 0px #AA3C304D',
     },
-    spotlight: '/assets/spotlight1.png',
+    spotlight: sharedSpotlight,
     tags: [
       {
         id: 1,
@@ -47,22 +90,27 @@ export const myProjects = [
         name: 'Spring Boot',
         path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg',
       },
+      {
+        id: 3,
+        name: 'PostgreSQL',
+        path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg',
+      },
     ],
   },
   {
     title: 'Onix - Shoes Shop',
-    desc: 'Native Android e-commerce application focusing on secure state management and real-time sync. Utilizes robust UI state management across a complex shopping cart and checkout flow.',
+    desc: 'A native Android commerce app focused on secure state management, authenticated flows, and reliable shopping cart behavior.',
     subdesc:
-      'Developed with Kotlin, Android SDK, and Firebase. Integrates Firestore for real-time state synchronization across instances and Firebase Auth for a secure authentication flow.',
+      'Developed with Kotlin, Android SDK, and Firebase. Firestore powers synchronized product, cart, and checkout states while Firebase Auth handles account access and user sessions.',
     href: 'https://github.com/lequochuy05/Onix',
-    texture: '/textures/project/project2.mp4',
+    texture: sharedProjectTexture,
     logo: '/assets/project-logo.png',
     logoStyle: {
       backgroundColor: '#13202F',
       border: '0.2px solid #17293E',
       boxShadow: '0px 0px 60px 0px #2F67B64D',
     },
-    spotlight: '/assets/spotlight2.png',
+    spotlight: sharedSpotlight,
     tags: [
       {
         id: 1,
@@ -78,18 +126,18 @@ export const myProjects = [
   },
   {
     title: 'Hotel Management System',
-    desc: 'A full-cycle booking and administration system with comprehensive Role-Based Access Control (RBAC). Architected to accurately model rooms, overlapping reservations, and payment lifecycles.',
+    desc: 'A booking and administration system that models rooms, reservations, payment states, and internal staff workflows.',
     subdesc:
-      'Built using PHP, MySQL, JavaScript, and HTML/CSS. Features a custom RBAC system built from scratch to strictly separate Admin and Staff privileges, mitigating data manipulation risks.',
+      'Built with PHP, MySQL, JavaScript, and HTML/CSS. The application includes custom role-based access control to separate Admin and Staff permissions across operational screens.',
     href: 'https://github.com/lequochuy05/HotelManagement',
-    texture: '/textures/project/project3.mp4',
+    texture: sharedProjectTexture,
     logo: '/assets/project-logo.png',
     logoStyle: {
       backgroundColor: '#0E1F1F',
       border: '0.2px solid #0E2D2D',
       boxShadow: '0px 0px 60px 0px #2D88714D',
     },
-    spotlight: '/assets/spotlight3.png',
+    spotlight: sharedSpotlight,
     tags: [
       {
         id: 1,
@@ -108,20 +156,32 @@ export const myProjects = [
 export const workExperiences = [
   {
     id: 1,
-    name: 'VKU',
-    pos: '3rd-year IT Student',
+    name: 'Vietnam - Korea University (VKU)',
+    pos: '3rd-year Information Technology Student',
     duration: '2023 - Present',
-    title: "Focusing on Backend Engineering, System Design & Scalability. Engineering philosophy centers around building robust, scalable, and maintainable systems with clean architecture and domain-driven design.",
+    title:
+      'Focusing on backend engineering, databases, API design, and scalable system fundamentals. I care about clean architecture, maintainable code, and practical problem solving.',
     icon: '/assets/framer.svg',
     animation: 'idle',
   },
   {
     id: 2,
-    name: 'Open to Work',
-    pos: 'Backend Engineering Intern',
-    duration: 'Available from April 2026',
-    title: "Actively seeking a Backend Internship to contribute to real-world systems, solve complex performance challenges, and learn from senior engineers. Expanding expertise in Microservices, Docker, and DevOps practices.",
+    name: 'Backend Engineering Track',
+    pos: 'Java / Spring Boot / SQL',
+    duration: 'Current focus',
+    title:
+      'Building stronger foundations in Spring Boot, relational data modeling, realtime workflows, authentication, and deployment-ready backend services.',
     icon: '/assets/notion.svg',
     animation: 'salute',
+  },
+  {
+    id: 3,
+    name: 'Open to Work',
+    pos: 'Backend Engineering Intern',
+    duration: 'Available now',
+    title:
+      'Looking for opportunities to contribute to real systems, learn from experienced engineers, and improve reliability, performance, and developer experience.',
+    icon: '/assets/github.svg',
+    animation: 'victory',
   },
 ];
