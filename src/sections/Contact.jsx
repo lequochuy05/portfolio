@@ -1,9 +1,10 @@
 import emailjs from '@emailjs/browser';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import useAlert from '../hooks/useAlert.js';
 import Alert from '../components/Alert.jsx';
+import MagneticButton from '../components/MagneticButton.jsx';
 import { profile } from '../constants/index.js';
+import useAlert from '../hooks/useAlert.js';
 
 const NAME_MIN_LENGTH = 2;
 const NAME_MAX_LENGTH = 100;
@@ -15,12 +16,14 @@ const ERROR_TOAST_MS = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Contact = () => {
-  const formRef = useRef();
+  const formRef = useRef(null);
+  const nameInputRef = useRef(null);
+  const emailInputRef = useRef(null);
+  const messageInputRef = useRef(null);
   const alertTimeoutRef = useRef(null);
 
   const { alert, showAlert, hideAlert } = useAlert();
   const [loading, setLoading] = useState(false);
-
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
   const clearAlertTimeout = () => {
@@ -38,7 +41,7 @@ const Contact = () => {
   const displayAlert = ({ text, type, duration }) => {
     clearAlertTimeout();
     showAlert({ text, type });
-    alertTimeoutRef.current = setTimeout(() => {
+    alertTimeoutRef.current = window.setTimeout(() => {
       alertTimeoutRef.current = null;
       hideAlert();
     }, duration);
@@ -48,12 +51,22 @@ const Contact = () => {
     return () => clearAlertTimeout();
   }, []);
 
+  const handleSpotlightMove = useCallback((event) => {
+    if (event.pointerType !== 'mouse') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--x', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--y', `${event.clientY - rect.top}px`);
+  }, []);
+
   const handleChange = ({ target: { name, value } }) => {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     if (loading) return;
 
     const trimmedForm = {
@@ -63,6 +76,7 @@ const Contact = () => {
     };
 
     if (trimmedForm.name.length < NAME_MIN_LENGTH) {
+      nameInputRef.current?.focus();
       displayAlert({
         text: `Please enter your name (at least ${NAME_MIN_LENGTH} characters).`,
         type: 'danger',
@@ -72,6 +86,7 @@ const Contact = () => {
     }
 
     if (!EMAIL_PATTERN.test(trimmedForm.email)) {
+      emailInputRef.current?.focus();
       displayAlert({
         text: 'Please enter a valid email address.',
         type: 'danger',
@@ -81,6 +96,7 @@ const Contact = () => {
     }
 
     if (trimmedForm.message.length < MESSAGE_MIN_LENGTH) {
+      messageInputRef.current?.focus();
       displayAlert({
         text: `Please enter a message (at least ${MESSAGE_MIN_LENGTH} characters).`,
         type: 'danger',
@@ -107,13 +123,9 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          setForm({
-            name: '',
-            email: '',
-            message: '',
-          });
+          setForm({ name: '', email: '', message: '' });
           displayAlert({
-            text: 'Thank you for your message! I will get back to you soon.',
+            text: 'Message sent. Expect a reply soon.',
             type: 'success',
             duration: SUCCESS_TOAST_MS,
           });
@@ -121,9 +133,8 @@ const Contact = () => {
         (error) => {
           setLoading(false);
           console.error(error);
-
           displayAlert({
-            text: "I didn't receive your message. Please email me directly instead.",
+            text: `Could not send message. Please email ${profile.email} directly.`,
             type: 'danger',
             duration: ERROR_TOAST_MS,
           });
@@ -132,80 +143,115 @@ const Contact = () => {
   };
 
   return (
-    <section className="c-space my-20 scroll-mt-28" id="contact">
+    <section
+      id="contact"
+      className="w-container flex min-h-[820px] scroll-mt-24 flex-col items-center justify-end pb-16 pt-48 sm:pt-60"
+    >
       {alert.show && <Alert {...alert} onClose={dismissAlert} />}
 
-      <div className="relative flex min-h-[720px] flex-col items-center justify-center py-10">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vw] max-h-[600px] w-[60vw] max-w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/10 blur-[120px]" />
+      <div className="mb-10 flex flex-col items-center gap-4 text-center">
+        <h2 className="display-font bg-gradient-to-r from-[#4DF3FF] via-[#7B5CFF] to-[#FF4D9D] bg-clip-text pb-2 text-[clamp(52px,10vw,144px)] font-extrabold text-transparent">
+          Let’s talk
+        </h2>
+        <p className="text-sm text-[#AEB4D6]">
+          Tip: click anywhere on the page to send a shockwave.
+        </p>
+        <p className="max-w-xl text-[17px] leading-[1.7] text-[#AEB4D6]">
+          Looking for a backend intern or building something interesting? Send a message below or
+          email{' '}
+          <a
+            href={`mailto:${profile.email}`}
+            className="focus-ring rounded font-semibold text-[#4DF3FF] hover:underline"
+          >
+            {profile.email}
+          </a>
+          .
+        </p>
+      </div>
 
-        <div className="glass-card relative z-10 w-full max-w-2xl rounded-[40px] p-8 transition-all md:p-14">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-sky-300">Contact</p>
-          <h3 className="mt-4 font-generalsans text-4xl font-bold text-white md:text-5xl">Let's build together</h3>
-          <p className="mt-4 text-lg leading-relaxed text-white-600">
-            Have a backend idea, internship opportunity, or engineering question? Send a message or email me at{' '}
-            <a href={`mailto:${profile.email}`} className="focus-ring rounded text-sky-300 hover:text-sky-200">
-              {profile.email}
-            </a>
-            .
-          </p>
-
-          <form ref={formRef} onSubmit={handleSubmit} className="mt-10 flex flex-col space-y-7">
-            <label className="space-y-3" htmlFor="name">
-              <span className="text-sm font-medium uppercase tracking-wide text-white-500">Full name</span>
-              <input
-                id="name"
-                type="text"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                required
-                maxLength={NAME_MAX_LENGTH}
-                className="focus-ring w-full rounded-xl border border-white/5 bg-black-300 px-5 py-3 text-white shadow-inner transition-all placeholder:text-white-600 focus:border-sky-400 md:px-6 md:py-4"
-                placeholder="What should I call you?"
-              />
-            </label>
-
-            <label className="space-y-3" htmlFor="email">
-              <span className="text-sm font-medium uppercase tracking-wide text-white-500">Email address</span>
-              <input
-                id="email"
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                required
-                maxLength={EMAIL_MAX_LENGTH}
-                className="focus-ring w-full rounded-xl border border-white/5 bg-black-300 px-5 py-3 text-white shadow-inner transition-all placeholder:text-white-600 focus:border-sky-400 md:px-6 md:py-4"
-                placeholder="Where can I reach you?"
-              />
-            </label>
-
-            <label className="space-y-3" htmlFor="message">
-              <span className="text-sm font-medium uppercase tracking-wide text-white-500">Your message</span>
-              <textarea
-                id="message"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                maxLength={MESSAGE_MAX_LENGTH}
-                rows={5}
-                className="focus-ring w-full resize-none rounded-xl border border-white/5 bg-black-300 px-5 py-3 text-white shadow-inner transition-all placeholder:text-white-600 focus:border-sky-400 md:px-6 md:py-4"
-                placeholder="Hi Huy, I want to talk about a backend opportunity..."
-              />
-            </label>
-
-            <button
-              className="btn w-full self-start md:w-auto"
-              type="submit"
-              disabled={loading}
-              aria-busy={loading}
+      <div
+        onPointerMove={handleSpotlightMove}
+        className="project-panel w-full max-w-2xl"
+        style={{ '--c': '123,92,255' }}
+      >
+        <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="contact-name"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-[#AEB4D6]"
             >
-              {loading ? 'Sending...' : 'Send message'}
-              <img src="/assets/arrow-up.png" alt="" className="h-4 w-4 object-contain brightness-0" />
-            </button>
-          </form>
-        </div>
+              Full name
+            </label>
+            <input
+              ref={nameInputRef}
+              id="contact-name"
+              type="text"
+              name="name"
+              autoComplete="name"
+              value={form.name}
+              onChange={handleChange}
+              required
+              maxLength={NAME_MAX_LENGTH}
+              placeholder="Your name…"
+              className="focus-ring w-full rounded-2xl border border-white/15 bg-[#05060F] px-5 py-3.5 text-[#F4F6FF] placeholder:text-[#AEB4D6]/65 transition-colors focus:border-[#4DF3FF]"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="contact-email"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-[#AEB4D6]"
+            >
+              Email address
+            </label>
+            <input
+              ref={emailInputRef}
+              id="contact-email"
+              type="email"
+              name="email"
+              autoComplete="email"
+              spellCheck={false}
+              value={form.email}
+              onChange={handleChange}
+              required
+              maxLength={EMAIL_MAX_LENGTH}
+              placeholder="you@company.com…"
+              className="focus-ring w-full rounded-2xl border border-white/15 bg-[#05060F] px-5 py-3.5 text-[#F4F6FF] placeholder:text-[#AEB4D6]/65 transition-colors focus:border-[#4DF3FF]"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="contact-message"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-[#AEB4D6]"
+            >
+              Your message
+            </label>
+            <textarea
+              ref={messageInputRef}
+              id="contact-message"
+              name="message"
+              rows={5}
+              value={form.message}
+              onChange={handleChange}
+              required
+              maxLength={MESSAGE_MAX_LENGTH}
+              placeholder="Tell me about your role, team, or backend project…"
+              className="focus-ring w-full resize-none rounded-2xl border border-white/15 bg-[#05060F] px-5 py-3.5 text-[#F4F6FF] placeholder:text-[#AEB4D6]/65 transition-colors focus:border-[#4DF3FF]"
+            />
+          </div>
+
+          <MagneticButton
+            type="submit"
+            variant="hot"
+            disabled={loading}
+            aria-busy={loading}
+            className="w-full sm:w-fit"
+          >
+            <span>{loading ? 'Sending…' : 'Send message'}</span>
+            <span aria-hidden="true">↗</span>
+          </MagneticButton>
+        </form>
       </div>
     </section>
   );

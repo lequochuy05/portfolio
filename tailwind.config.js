@@ -4,9 +4,21 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        generalsans: ['General Sans', 'Inter', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+        generalsans: ['"Be Vietnam Pro"', '"Bricolage Grotesque"', 'sans-serif'],
       },
       colors: {
+        ink: '#05060F',
+        panel: '#0B0D1C',
+        cardInk: '#171A33',
+        cyanHot: '#4DF3FF',
+        violetAccent: '#7B5CFF',
+        pinkAccent: '#FF4D9D',
+        amberAccent: '#FFB84D',
+        mintAccent: '#7CF29A',
+        brightInk: '#F4F6FF',
+        mutedInk: '#AEB4D6',
         black: {
           DEFAULT: '#020617',
           100: '#020617',
